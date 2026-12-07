@@ -1,0 +1,593 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>Mole Lab Supported</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible+Next:wght@400;600;700&family=Lexend:wght@500;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE everyday: a classroom lab, extra-supported
+   IDEA a real lab bench: digital balance, scoops, volumetric flasks
+   PICTURE the balance (station 2) and the flask of blue copper sulfate (station 3), drawn large and live
+   COLOUR white bench, deep ink, copper-sulfate blue leads, copper orange accent, green for "done"
+   TYPE Lexend display + Atkinson Hyperlegible Next text
+   LAYOUT laptop: picture left, steps + helpers right; phone: title, picture, controls, steps */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0f1720);--ink:light-dark(#14202b,#e8eef4);--soft:light-dark(#4d5a67,#a7b6c5);--panel:light-dark(#f2f6fa,#17222e);--line:light-dark(#cfd9e3,#2a3846);--blue:light-dark(#1767c9,#5aa2f0);--blueField:light-dark(#0f3d75,#0b2c55);--cu:light-dark(#b85a1f,#e08a4f);--ok:light-dark(#1e7a46,#4cc483);--okbg:light-dark(#e4f5ea,#143022);--trybg:light-dark(#fdf0e6,#33220f);--bench:light-dark(#c9d3dc,#2b3a48);--glass:light-dark(#eef6fd,#1a2836)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{background:var(--bg);color:var(--ink);font:18px/1.6 "Atkinson Hyperlegible Next","Atkinson Hyperlegible",Verdana,sans-serif;overflow-x:clip;margin:0}
+h1,h2,h3{font-family:Lexend,Verdana,sans-serif;line-height:1.1;letter-spacing:-.02em;margin:0}
+.band{padding-block:clamp(20px,3vw,40px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1240px;margin:0 auto}
+header.band{background:var(--blueField);color:#fff;margin-top:calc(-1*env(safe-area-inset-top,0px));padding-top:calc(env(safe-area-inset-top,0px) + 28px)}
+header h1{font-size:clamp(32px,5vw,48px)}
+header p{margin:.5em 0 0;max-width:60ch;color:#d6e6fb}
+.how{display:flex;flex-wrap:wrap;gap:8px 20px;margin:14px 0 0;padding:0;list-style:none;color:#fff;font-weight:600}
+.how li::before{content:"✓ ";color:#7be0a6}
+.tabs{display:flex;flex-wrap:wrap;gap:8px;margin-top:20px}
+.tab{font:600 16px "Atkinson Hyperlegible Next",Verdana,sans-serif;border:2px solid #ffffff55;background:transparent;color:#fff;border-radius:999px;padding:10px 18px;min-height:44px;cursor:pointer}
+.tab[aria-selected=true]{background:#fff;color:var(--blueField);border-color:#fff}
+.tab .chk{color:#7be0a6;margin-left:6px}
+.station{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:clamp(20px,3vw,40px);align-items:start}
+.pic{position:sticky;top:12px;background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:12px}
+.pic svg{display:block;width:100%;height:auto}
+.side h2{font-size:clamp(26px,3.4vw,34px);margin-bottom:6px}
+.goal{margin:0 0 14px;padding:10px 14px;border-left:5px solid var(--blue);background:var(--panel);border-radius:6px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:16px;margin-bottom:14px}
+.card h3{font-size:20px;margin-bottom:8px}
+.card p{margin:0 0 8px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{font:600 16px "Atkinson Hyperlegible Next",Verdana,sans-serif;border:2px solid var(--line);background:var(--bg);color:var(--ink);border-radius:10px;padding:8px 12px;min-height:44px;cursor:pointer}
+.chip[aria-pressed=true]{border-color:var(--blue);background:color-mix(in srgb,var(--blue) 14%,var(--bg))}
+.scoops{display:flex;flex-wrap:wrap;gap:10px;margin:4px 0 10px}
+.scoop{touch-action:none;user-select:none;-webkit-user-select:none;display:flex;flex-direction:column;align-items:center;gap:2px;width:84px;padding:8px 4px;border:2px dashed var(--cu);border-radius:12px;background:var(--bg);color:var(--ink);cursor:grab;font:700 16px "Atkinson Hyperlegible Next",Verdana,sans-serif}
+.scoop svg{width:46px;height:30px}
+.ghost{position:fixed;pointer-events:none;z-index:50;opacity:.9;transform:translate(-50%,-50%) rotate(-12deg);border-style:solid}
+.btns{display:flex;flex-wrap:wrap;gap:8px}
+.btn{font:600 16px "Atkinson Hyperlegible Next",Verdana,sans-serif;border:2px solid var(--ink);background:var(--bg);color:var(--ink);border-radius:10px;padding:8px 14px;min-height:44px;cursor:pointer}
+.btn.main{background:var(--blue);border-color:var(--blue);color:#fff}
+.btn:active{transform:translateY(1px)}
+.hint{font-size:16px;color:var(--soft);margin:6px 0 0}
+.read{display:grid;grid-template-columns:repeat(auto-fit,minmax(8.5em,1fr));gap:8px;margin-top:10px}
+.read div{background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:8px 10px}
+.read b{display:block;font:700 clamp(20px,2.6vw,26px) Lexend,Verdana,sans-serif;white-space:nowrap;font-variant-numeric:tabular-nums}
+.read span{font-size:15px;color:var(--soft)}
+.tasks{list-style:none;padding:0;margin:0}
+.tasks li{display:flex;gap:10px;align-items:flex-start;padding:8px 0;border-top:1px solid var(--line)}
+.tasks li:first-child{border-top:0}
+.box{flex:none;width:26px;height:26px;border-radius:7px;border:2px solid var(--soft);display:grid;place-items:center;font-weight:700;color:#fff}
+.done .box{background:var(--ok);border-color:var(--ok)}
+.done{color:var(--ok)}
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:15px}
+th,td{text-align:left;padding:7px 8px;border-bottom:1px solid var(--line);white-space:nowrap}
+th{font-weight:700;color:var(--soft)}
+td.n{font-variant-numeric:tabular-nums;text-align:right}
+th.n{text-align:right}
+.fill{line-height:2.4;margin:0 0 6px}
+.fill input,.fill select{font:600 17px "Atkinson Hyperlegible Next",Verdana,sans-serif;border:2px solid var(--line);border-radius:8px;padding:4px 8px;background:var(--bg);color:var(--ink);min-height:40px;vertical-align:middle}
+.fill input{width:6.5em}
+.fill .right{border-color:var(--ok);background:var(--okbg)}
+.fill .wrong{border-color:var(--cu);background:var(--trybg)}
+.fb{font-weight:700;margin:6px 0 0;min-height:1.4em}
+.fb.good{color:var(--ok)}.fb.try{color:var(--cu)}
+.big{font:700 clamp(22px,3vw,28px) Lexend,Verdana,sans-serif}
+.eq{font:700 clamp(18px,2.4vw,22px) Lexend,Verdana,sans-serif;background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:10px 12px;margin-top:10px;font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+.example{background:var(--bg);border:2px dashed var(--line);border-radius:10px;padding:10px 12px;margin:8px 0}
+.example b{color:var(--blue)}
+.meter{height:16px;border-radius:8px;background:var(--bg);border:1px solid var(--line);overflow:hidden;margin-top:8px}
+.meter i{display:block;height:100%;background:var(--blue);transition:width .25s}
+.meter.ok i{background:var(--ok)}
+.words{display:grid;grid-template-columns:repeat(auto-fit,minmax(15em,1fr));gap:10px 24px;margin:0}
+.words dt{font-weight:700}
+.words dd{margin:0 0 6px;color:var(--soft)}
+.facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(13em,1fr));gap:10px}
+.facts div{background:var(--bg);border-left:4px solid var(--cu);padding:8px 12px;border-radius:6px}
+.drop-hot{outline:4px solid var(--cu);outline-offset:4px;border-radius:16px}
+footer{color:var(--soft);font-size:15px}
+.who{display:flex;flex-wrap:wrap;align-items:center;gap:10px 14px;margin-top:16px;padding:12px 14px;border-radius:14px;background:#ffffff1a;border:1px solid #ffffff33}
+.who label{font-weight:700}
+.who input{font:600 17px "Atkinson Hyperlegible Next",Verdana,sans-serif;border:2px solid #fff;border-radius:10px;padding:8px 12px;min-height:44px;width:min(100%,18em);background:#fff;color:#14202b}
+.who input.need{border-color:#ffb37a;box-shadow:0 0 0 3px #ffb37a88}
+.scorebox{font:700 20px Lexend,Verdana,sans-serif;background:#fff;color:#0f3d75;border-radius:999px;padding:8px 16px;white-space:nowrap}
+.who .btn{border-color:#fff;background:#7be0a6;color:#0b2c55}
+.ans{font-size:15px;color:var(--cu);font-weight:700;margin-left:6px}
+.fill select:disabled,.fill input:disabled{opacity:1;color:var(--ink);-webkit-text-fill-color:var(--ink)}
+#finish{position:fixed;inset:0;z-index:100;background:var(--blueField);overflow:auto;display:grid;place-items:center;padding:max(24px,env(safe-area-inset-top,0px)) max(16px,env(safe-area-inset-right,0px)) max(24px,env(safe-area-inset-bottom,0px)) max(16px,env(safe-area-inset-left,0px))}
+#finish[hidden]{display:none}
+.fcard{width:min(100%,680px);background:var(--bg);color:var(--ink);border-radius:20px;padding:clamp(20px,4vw,36px)}
+.fcard h2{font-size:clamp(32px,6vw,48px);margin:4px 0 16px;overflow-wrap:anywhere}
+.fgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(9em,1fr));gap:10px;margin-bottom:18px}
+.fgrid div{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:10px 14px}
+.fgrid span{display:block;font-size:15px;color:var(--soft)}
+.fgrid b{font:700 clamp(24px,4vw,32px) Lexend,Verdana,sans-serif;white-space:nowrap}
+.shot{border:3px solid var(--ok);background:var(--okbg);border-radius:14px;padding:14px 18px;margin-bottom:16px}
+.shot ol{margin:6px 0 0;padding-left:1.3em}
+.shot li{margin-bottom:8px}
+.objhead{display:flex;gap:14px;align-items:center;margin-bottom:10px}
+.objhead svg{flex:none;width:84px;height:84px}
+.objhead h3{font-size:clamp(22px,2.8vw,28px)}
+.count{font:700 clamp(18px,2.4vw,22px) Lexend,Verdana,sans-serif;overflow-wrap:anywhere;margin:4px 0 0;color:var(--blue)}
+.slider{width:100%;height:44px;accent-color:var(--blue);margin:4px 0 0}
+.ticks{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));font-size:13px;color:var(--soft);text-align:center;margin-bottom:10px}
+.ladder{list-style:none;padding:0;margin:0}
+.ladder li{display:grid;grid-template-columns:7.5em minmax(0,1fr);gap:10px;padding:9px 10px;border-radius:10px;border:2px solid transparent}
+.ladder li b.n{font-family:Lexend,Verdana,sans-serif}
+.ladder li.cur{border-color:var(--blue);background:var(--bg)}
+.ladder li.hide span{color:var(--soft);font-style:italic}
+.ladder li.mole{background:color-mix(in srgb,var(--cu) 12%,var(--bg))}
+.jump{font-size:15px;color:var(--cu);font-weight:700;padding:2px 10px 6px}
+.reveal{margin-top:10px;padding:10px 12px;border-radius:10px;background:var(--okbg);border:1px solid var(--ok)}
+.pred select{font:600 17px "Atkinson Hyperlegible Next",Verdana,sans-serif;border:2px solid var(--line);border-radius:8px;padding:4px 8px;background:var(--bg);color:var(--ink);min-height:40px}
+.pred p{line-height:2.4;margin:0 0 4px}
+@media(max-width:820px){.station{grid-template-columns:minmax(0,1fr)}.pic{position:relative;top:0}}
+@media(max-width:600px){table{font-size:13px}th,td{padding:6px 4px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+
+<header class="band">
+  <div class="wrap">
+    <h1>Mole Lab: counting tiny things</h1>
+    <p>Atoms are too small to count. So chemists weigh them. Do the stations in order: 1, 2, 3, then 4.</p>
+    <ul class="how"><li>Drag a scoop to the picture, or tap it</li><li>Fill in the blanks</li><li>Press Check</li></ul>
+    <div class="who"><label for="sname">Your name</label><input id="sname" autocomplete="off" placeholder="First and last name"><span class="scorebox">Score: <span id="score">0</span> / <span id="total">0</span></span><button class="btn" id="resultsBtn" hidden>See my results</button></div>
+    <div class="tabs" role="tablist">
+      <button class="tab" role="tab" data-s="1">Station 1 · Count by weighing<span class="chk" id="t1"></span></button>
+      <button class="tab" role="tab" data-s="4">Station 2 · How big is a mole?<span class="chk" id="t4"></span></button>
+      <button class="tab" role="tab" data-s="2">Station 3 · One mole<span class="chk" id="t2"></span></button>
+      <button class="tab" role="tab" data-s="3">Station 4 · Crowded or spread out?<span class="chk" id="t3"></span></button>
+    </div>
+  </div>
+</header>
+
+<main>
+<!-- STATION 1 -->
+<section class="band" id="s1">
+ <div class="wrap station">
+  <div class="pic" id="pic1"></div>
+  <div class="side">
+    <h2>Count by weighing</h2>
+    <p class="goal"><b>Goal:</b> Find how many paper clips are in a bag. Do not count them. Weigh them.</p>
+    <div class="card">
+      <h3>Step 1. Weigh 1 clip</h3>
+      <p>Drag <b>1 clip</b> onto the balance. Read the mass.</p>
+      <p>Then drag the <b>bag</b> onto the balance. Read the mass.</p>
+      <div class="scoops"><div class="scoop" id="clipItem"><svg viewBox="0 0 46 30"><path d="M8 10 h26 a5 5 0 0 1 0 10 h-22 a4 4 0 0 1 0-8 h18" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg>1 clip</div>
+      <div class="scoop" id="bagItem"><svg viewBox="0 0 46 30"><rect x="9" y="5" width="28" height="22" rx="4" fill="none" stroke="currentColor" stroke-width="2.4"/><path d="M14 5 V2 H32 V5" fill="none" stroke="currentColor" stroke-width="2"/></svg>bag</div></div>
+      <div class="btns"><button class="btn" id="clear1">Empty the balance</button></div>
+    </div>
+    <div class="card qset">
+      <h3>Step 2. Write the masses</h3>
+      <p class="fill">1 clip = <input class="nb" data-ans="0.52" inputmode="decimal"> g</p>
+      <p class="fill">The bag = <input class="nb" data-ans="327.6" inputmode="decimal"> g</p>
+      <h3 style="margin-top:12px">Step 3. Divide</h3>
+      <div class="example"><b>Example:</b> A bag of marbles weighs 50 g. One marble weighs 5 g.<br>50 g ÷ 5 g = <b>10 marbles</b></div>
+      <p class="fill">Bag mass ÷ 1 clip = number of clips<br><input class="nb" data-ans="327.6" inputmode="decimal"> g ÷ <input class="nb" data-ans="0.52" inputmode="decimal"> g = <input class="nb" data-ans="630" data-tol="0.01" inputmode="decimal"> clips</p>
+      <button class="btn main check">Check</button><p class="fb"></p>
+    </div>
+    <div class="card">
+      <h3>Step 4. Read: chemists do the same thing</h3>
+      <p>A <b>mole</b> (mol) is a counting word, like "dozen."</p>
+      <div class="facts" style="margin-bottom:10px">
+        <div>1 dozen = <b>12</b> things</div>
+        <div>1 mole = <b>6.022 × 10²³</b> things</div>
+      </div>
+      <p>That is 602,200,000,000,000,000,000,000. It is a giant number because atoms are so tiny.</p>
+      <p style="margin:0">The <b>molar mass</b> is the mass of 1 mole, in grams. It is like "the mass of 1 clip," but for a whole mole.</p>
+    </div>
+    <div class="card qset">
+      <h3>Think about it</h3>
+      <p class="fill">1. Chemists weigh atoms because atoms are too <select data-ans="small"><option value="">choose</option><option>big</option><option>small</option><option>heavy</option></select> to count one by one.</p>
+      <p class="fill">2. A mole is a <select data-ans="counting word"><option value="">choose</option><option>type of atom</option><option>counting word</option><option>unit of volume</option></select>, like a dozen.</p>
+      <p class="fill">3. 1 mole of anything has <select data-ans="6.022 × 10²³"><option value="">choose</option><option>12</option><option>100</option><option>6.022 × 10²³</option></select> particles.</p>
+      <button class="btn main check">Check</button><p class="fb"></p>
+    </div>
+  </div>
+ </div>
+</section>
+
+<!-- STATION: HOW BIG IS A MOLE -->
+<section class="band" id="s4" hidden>
+ <div class="wrap station">
+  <div class="pic">
+    <div class="objhead"><span id="objIcon"></span><div><h3 id="objTitle"></h3><p class="count" id="objCount"></p></div></div>
+    <label for="lvl" class="hint" style="margin:0">Slide to count more:</label>
+    <input type="range" class="slider" id="lvl" min="0" max="5" step="1" value="0">
+    <div class="ticks"><span>dozen</span><span>thousand</span><span>million</span><span>billion</span><span>trillion</span><span><b>mole</b></span></div>
+    <ol class="ladder" id="ladder"></ol>
+    <div id="reveal"></div>
+  </div>
+  <div class="side">
+    <h2>How big is a mole?</h2>
+    <p class="goal"><b>Goal:</b> Picture 1 mole of everyday things. Then compare it to 1 mole of water molecules.</p>
+    <div class="card pred">
+      <h3>Step 1. Predict first</h3>
+      <p class="hint" style="margin:0 0 6px">Make your best guess. There are no wrong guesses here.</p>
+      <p>1 mole of <b>marbles</b> would… <select data-p="marble"><option value="">choose</option><option>fill a backpack</option><option>fill our school</option><option>cover the whole Earth</option></select></p>
+      <p>1 mole of <b>pennies</b>, stacked, would… <select data-p="penny"><option value="">choose</option><option>reach the ceiling</option><option>reach the Moon</option><option>reach across the galaxy</option></select></p>
+      <p>1 mole of <b>sand grains</b> would… <select data-p="sand"><option value="">choose</option><option>fill a sandbox</option><option>fill a swimming pool</option><option>bury Pennsylvania</option></select></p>
+      <p>1 mole of <b>water molecules</b> would… <select data-p="water"><option value="">choose</option><option>fill a spoon</option><option>fill a bathtub</option><option>fill a lake</option></select></p>
+    </div>
+    <div class="card">
+      <h3>Step 2. Explore</h3>
+      <p>Pick a thing. Move the slider all the way to <b>mole</b>. Read each step.</p>
+      <div class="chips" id="objs"></div>
+      <ul class="tasks" id="tasks4" style="margin-top:10px"></ul>
+    </div>
+    <div class="card qset">
+      <h3>Think about it</h3>
+      <p class="fill">1. 1 mole of marbles would cover the whole <select data-ans="Earth"><option value="">choose</option><option>classroom</option><option>city</option><option>Earth</option></select>.</p>
+      <p class="fill">2. 1 mole of water molecules fits in a <select data-ans="spoon"><option value="">choose</option><option>spoon</option><option>bathtub</option><option>lake</option></select>.</p>
+      <p class="fill">3. Water molecules must be very <select data-ans="tiny"><option value="">choose</option><option>big</option><option>tiny</option><option>heavy</option></select>.</p>
+      <p class="fill">4. 1 mole is always the same number. A mole of something looks big or small because of the <select data-ans="size"><option value="">choose</option><option>color</option><option>size</option><option>name</option></select> of each thing.</p>
+      <p class="fill">5. Chemists use moles to count <select data-ans="atoms and molecules"><option value="">choose</option><option>marbles and pennies</option><option>atoms and molecules</option></select>, because they are so small.</p>
+      <button class="btn main check">Check</button><p class="fb"></p>
+    </div>
+  </div>
+ </div>
+</section>
+
+<!-- STATION 2 -->
+<section class="band" id="s2" hidden>
+ <div class="wrap station">
+  <div class="pic" id="pic2"></div>
+  <div class="side">
+    <h2>One mole</h2>
+    <p class="goal"><b>Goal:</b> Weigh 1 mole of different things. Do they all weigh the same?</p>
+    <div class="card">
+      <h3>Step 1. Pick a substance</h3>
+      <div class="chips" id="subs"></div>
+      <p class="hint">Find its molar mass on the balance screen. It is the mass of 1 mole.</p>
+    </div>
+    <div class="card qset" id="helper2">
+      <h3>Step 2. Do the math first</h3>
+      <div class="example"><b>Example:</b> 1 mol of helium. Molar mass = 4.00 g/mol.<br>1.00 mol × 4.00 g/mol = <b>4.00 g</b></div>
+      <p style="margin:6px 0 0">Your turn: <span id="h2q"></span></p>
+      <p class="fill">moles × molar mass = grams<br><input id="h2mol" inputmode="decimal"> mol × <input id="h2M" inputmode="decimal"> g/mol = <input id="h2g" inputmode="decimal"> g</p>
+      <button class="btn main" id="h2check">Check</button><p class="fb" id="h2fb"></p>
+    </div>
+    <div class="card">
+      <h3>Step 3. Scoop that many grams</h3>
+      <p>Drag scoops onto the balance. Use big scoops first. Then use small scoops to get close.</p>
+      <div class="scoops" id="scoops2"></div>
+      <div class="btns"><button class="btn" id="undo2">Undo last scoop</button><button class="btn" id="clear2">Empty the pan</button></div>
+      <div id="target2"></div>
+      <div class="read" id="read2"></div>
+    </div>
+    <div class="card">
+      <h3>Step 4. Record it</h3>
+      <p>When you are close to your target, press Record.</p>
+      <button class="btn main" id="rec2">Record in data table</button><p class="fb" id="rec2fb"></p>
+      <ul class="tasks" id="tasks2"></ul>
+    </div>
+    <div class="card">
+      <h3>Data table</h3>
+      <div class="scroll"><table><thead><tr><th>Substance</th><th class="n">Molar mass (g/mol)</th><th class="n">Mass (g)</th><th class="n">Moles (mol)</th><th class="n">Particles</th></tr></thead><tbody id="data2"><tr><td colspan="5" style="color:var(--soft)">Press "Record" to add a row.</td></tr></tbody></table></div>
+    </div>
+    <div class="card qset">
+      <h3>Think about it</h3>
+      <p class="hint" style="margin:0 0 8px">Look at your data table to help you.</p>
+      <p class="fill">1. 1 mol of copper has <select data-ans="more"><option value="">choose</option><option>more</option><option>less</option><option>the same</option></select> mass than 1 mol of carbon.</p>
+      <p class="fill">2. 1 mol of copper and 1 mol of carbon have <select data-ans="the same"><option value="">choose</option><option>a different</option><option>the same</option></select> number of atoms.</p>
+      <p class="fill">3. Copper is heavier because each copper <select data-ans="atom"><option value="">choose</option><option>atom</option><option>scoop</option><option>liter</option></select> has more mass than each carbon atom.</p>
+      <p class="fill">4. 0.50 mol of NaCl: 0.50 mol × 58.44 g/mol = <input class="nb" data-ans="29.22" data-tol="0.01" inputmode="decimal"> g</p>
+      <button class="btn main check">Check</button><p class="fb"></p>
+    </div>
+  </div>
+ </div>
+</section>
+
+<!-- STATION 3 -->
+<section class="band" id="s3" hidden>
+ <div class="wrap station">
+  <div class="pic" id="pic3"></div>
+  <div class="side">
+    <h2>Crowded or spread out?</h2>
+    <p class="goal"><b>Goal:</b> Dissolve blue copper(II) sulfate (CuSO₄) in water. See what makes the blue darker or lighter. No math today!</p>
+    <div class="card">
+      <h3>Read first</h3>
+      <p>Each <b>mole packet</b> holds 0.1 mol of CuSO₄. When it dissolves, its particles spread out in the water.</p>
+      <p style="margin:0">The dots in the flask show the particles. Watch how <b>crowded</b> they are.</p>
+    </div>
+    <div class="card">
+      <h3>Step 1. Pick a flask, then its size</h3>
+      <div class="chips" id="which3" style="margin-bottom:8px"></div>
+      <div class="chips" id="flasks"></div>
+    </div>
+    <div class="card">
+      <h3>Step 2. Add mole packets</h3>
+      <p>Drag a packet onto Flask A or Flask B. Or tap it to add to the flask you picked.</p>
+      <div class="scoops"><div class="scoop" id="packet"><svg viewBox="0 0 46 30"><rect x="3" y="3" width="40" height="24" rx="3" fill="#1260c4" opacity=".85"/><path d="M3 8 h40" stroke="#fff" stroke-width="1.5" stroke-dasharray="3 2"/><text x="23" y="21" text-anchor="middle" font-size="9" font-weight="700" fill="#fff">0.1 mol</text></svg>packet</div></div>
+      <div class="btns"><button class="btn" id="undo3">Take one out</button><button class="btn" id="clear3">Empty both flasks</button></div>
+      <p class="fb" id="match3"></p>
+    </div>
+    <div class="card">
+      <h3>Challenges</h3>
+      <ul class="tasks" id="tasks3"></ul>
+    </div>
+    <div class="card qset">
+      <h3>Think about it</h3>
+      <p class="fill">1. Same number of packets, but more water. The blue gets <select data-ans="lighter"><option value="">choose</option><option>darker</option><option>lighter</option><option>the same</option></select>.</p>
+      <p class="fill">2. More packets, but the same water. The blue gets <select data-ans="darker"><option value="">choose</option><option>darker</option><option>lighter</option><option>the same</option></select>.</p>
+      <p class="fill">3. To match the small flask, the large flask needed <select data-ans="more"><option value="">choose</option><option>more</option><option>fewer</option><option>the same</option></select> packets.</p>
+      <p class="fill">4. A darker blue means the particles are more <select data-ans="crowded"><option value="">choose</option><option>crowded</option><option>spread out</option><option>heavy</option></select>.</p>
+      <p style="margin:12px 0 4px"><b>5. Sort these from darkest to lightest.</b> Build them in the flasks to test!</p>
+      <div class="facts" style="margin-bottom:8px"><div><b>X:</b> 3 packets in the small flask</div><div><b>Y:</b> 3 packets in the large flask</div><div><b>Z:</b> 3 packets in the medium flask</div></div>
+      <p class="fill">Darkest <select data-ans="X"><option value="">choose</option><option>X</option><option>Y</option><option>Z</option></select> → <select data-ans="Z"><option value="">choose</option><option>X</option><option>Y</option><option>Z</option></select> → <select data-ans="Y"><option value="">choose</option><option>X</option><option>Y</option><option>Z</option></select> Lightest</p>
+      <button class="btn main check">Check</button><p class="fb"></p>
+    </div>
+    <div class="card">
+      <h3>Coming next</h3>
+      <p style="margin:0">How crowded the particles are has a name: <b>concentration</b>. Soon you will learn how chemists measure it with a number.</p>
+    </div>
+  </div>
+ </div>
+</section>
+
+<section class="band" style="background:var(--panel)">
+ <div class="wrap">
+  <h2 style="font-size:26px;margin-bottom:12px">Words to know</h2>
+  <dl class="words">
+    <dt>Mole (mol)</dt><dd>A counting word. 1 mole = 6.022 × 10²³ particles.</dd>
+    <dt>Particle</dt><dd>One atom or one molecule. Too small to see.</dd>
+    <dt>Molar mass (g/mol)</dt><dd>How many grams 1 mole weighs.</dd>
+    <dt>Dissolve</dt><dd>When a solid mixes into water and disappears.</dd>
+    <dt>Solution</dt><dd>A mix where something is dissolved in water.</dd>
+    <dt>Concentration</dt><dd>How crowded the dissolved particles are in a solution.</dd>
+  </dl>
+ </div>
+</section>
+<footer class="band"><div class="wrap row" style="display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between"><span>Your work saves on this device only. Molar masses from the periodic table, rounded to two decimals.</span><button class="btn" id="restart">Start over</button></div></footer>
+<div id="finish" hidden><div class="fcard">
+  <p class="hint" style="margin:0">Mole Lab complete!</p>
+  <h2 id="fname"></h2>
+  <div class="fgrid"><div><span>Score</span><b id="fscore"></b></div><div><span>Time to finish</span><b id="ftime"></b></div><div><span>Finished</span><b id="fdate" style="font-size:20px"></b></div></div>
+  <div class="shot"><h3>Turn it in</h3><ol>
+    <li><b>Take a screenshot of this screen.</b><br><span class="hint">iPad: press the top button and volume up at the same time. (iPad with a Home button: top button + Home button.)<br>Chromebook: Ctrl + Show windows key. Windows: Windows key + Shift + S.</span></li>
+    <li>Open the <b>Mole Lab</b> assignment on <b>Canvas</b>.</li>
+    <li>Upload your screenshot and press <b>Submit</b>.</li></ol></div>
+  <button class="btn" id="back">Back to the lab</button>
+</div></div>
+</main>
+
+<script>
+{
+const NA=6.022e23;
+const $=id=>document.getElementById(id);
+const sup=n=>String(n).replace(/-/g,'⁻').replace(/\d/g,d=>'⁰¹²³⁴⁵⁶⁷⁸⁹'[d]);
+const sci=x=>{if(x<=0)return'0';const e=Math.floor(Math.log10(x));return (x/10**e).toFixed(2)+' × 10'+sup(e)};
+const store={get(k){try{return localStorage.getItem('molelabS:'+k)}catch(e){return null}},set(k,v){try{localStorage.setItem('molelabS:'+k,v)}catch(e){}}};
+const num=el=>parseFloat(String(el.value).replace(',','.'));
+const near=(v,a,tol=0.02)=>!isNaN(v)&&Math.abs(v-a)<=Math.max(Math.abs(a)*tol,0.005);
+const mark=(el,ok)=>{el.classList.toggle('right',ok);el.classList.toggle('wrong',!ok)};
+const say=(fb,ok,good,bad)=>{fb.className='fb '+(ok?'good':'try');fb.textContent=ok?good:bad};
+
+/* tabs */
+const tabs=[...document.querySelectorAll('.tab')];
+function show(n){tabs.forEach(t=>t.setAttribute('aria-selected',t.dataset.s==n));[1,2,3,4].forEach(i=>$('s'+i).hidden=i!=n);store.set('tab',n)}
+tabs.forEach(t=>t.onclick=()=>{show(t.dataset.s);window.scrollTo({top:0})});
+
+/* ---------- SCORE, NAME, TIMER ---------- */
+const CH=['c1','size-marble','size-penny','size-sand','size-water','t2-0','t2-1','t2-2','t2-3','t3-0','t3-1','t3-2'];
+let earned=new Set(),answers={},tries={};const MAXTRY=3;
+try{earned=new Set(JSON.parse(store.get('earned')||'[]'));answers=JSON.parse(store.get('answers')||'{}');tries=JSON.parse(store.get('tries')||'{}')}catch(e){}
+let start=+store.get('start');if(!start){start=Date.now();store.set('start',String(start))}
+const thinkSets=[...document.querySelectorAll('.qset')].filter(q=>q.querySelector('h3').textContent==='Think about it');
+const blanks=[];thinkSets.forEach(q=>q.querySelectorAll('select[data-ans],input.nb').forEach(el=>{el.dataset.key='q'+blanks.length;blanks.push(el)}));
+const TOTAL=CH.length+blanks.length;
+const isRight=el=>el.tagName==='SELECT'?el.value===el.dataset.ans:near(num(el),+el.dataset.ans,+(el.dataset.tol||0.02));
+function award(k){if(earned.has(k))return;earned.add(k);store.set('earned',JSON.stringify([...earned]));updScore()}
+function updScore(){$('score').textContent=earned.size;$('total').textContent=TOTAL;checkFinish()}
+function checkFinish(){if(!CH.every(k=>earned.has(k))||!blanks.every(b=>b.dataset.key in answers))return;
+  $('resultsBtn').hidden=false;if(!store.get('end')){store.set('end',String(Date.now()));showFinish()}}
+function showFinish(){
+  const end=+store.get('end')||Date.now(),sec=Math.max(0,Math.round((end-start)/1000)),h=Math.floor(sec/3600),m=Math.floor(sec%3600/60),x=sec%60;
+  const nm=$('sname').value.trim();
+  $('fname').textContent=nm||'Type your name at the top first!';$('fname').style.color=nm?'':'var(--cu)';
+  $('fscore').textContent=`${earned.size} / ${TOTAL}`;
+  $('ftime').textContent=(h?h+' h ':'')+m+' min '+String(x).padStart(2,'0')+' s';
+  $('fdate').textContent=new Date(end).toLocaleString([], {month:'short',day:'numeric',hour:'numeric',minute:'2-digit'});
+  $('finish').hidden=false;window.scrollTo({top:0})}
+$('resultsBtn').onclick=()=>{if(!$('sname').value.trim()){$('sname').classList.add('need');$('sname').focus();return}showFinish()};
+$('back').onclick=()=>{$('finish').hidden=true;if(!$('sname').value.trim()){$('sname').classList.add('need');$('sname').focus()}};
+$('sname').value=store.get('name')||'';
+$('sname').oninput=()=>{store.set('name',$('sname').value);$('sname').classList.remove('need')};
+function lock(el){el.disabled=true;const ok=isRight(el);mark(el,ok);
+  if(ok)award(el.dataset.key);else if(!el.nextElementSibling?.classList.contains('ans'))el.insertAdjacentHTML('afterend',`<span class="ans">Answer: ${el.dataset.ans}</span>`)}
+thinkSets.forEach(q=>q.querySelector('h3').insertAdjacentHTML('afterend','<p class="hint" style="margin:0 0 8px">You get <b>3 tries</b> for each blank. Green = right. Orange = try again.</p>'));
+blanks.forEach(el=>{if(el.dataset.key in answers){el.value=answers[el.dataset.key];lock(el)}el.addEventListener('input',()=>{if(!el.disabled)el.classList.remove('wrong')})});
+$('restart').onclick=()=>{const b=$('restart');if(!b.dataset.sure){b.dataset.sure=1;b.textContent='Tap again to erase all work';return}
+  try{Object.keys(localStorage).filter(k=>k.startsWith('molelabS:')).forEach(k=>localStorage.removeItem(k))}catch(e){}location.reload()};
+
+/* generic fill-in checker */
+document.querySelectorAll('.qset .check').forEach(b=>b.onclick=()=>{
+  const set=b.closest('.qset');
+  if(thinkSets.includes(set)){const els=[...set.querySelectorAll('select[data-ans],input.nb')];let empty=0;
+    let retry=0;
+    els.forEach(el=>{if(el.disabled)return;if(String(el.value).trim()===''){empty++;return}
+      const k=el.dataset.key;tries[k]=(tries[k]||0)+1;
+      if(isRight(el)||tries[k]>=MAXTRY){answers[k]=el.value;lock(el)}else{mark(el,false);retry++}});
+    store.set('answers',JSON.stringify(answers));store.set('tries',JSON.stringify(tries));
+    const fb=set.querySelector('.fb');
+    if(empty)say(fb,false,'','Fill in the empty blanks, then press Check again.');
+    else if(retry){const left=Math.min(...els.filter(el=>!el.disabled).map(el=>MAXTRY-tries[el.dataset.key]));say(fb,false,'',`Orange blanks are not right yet. Change them and press Check. (${left} ${left===1?'try':'tries'} left)`)}
+    else{const right=els.filter(el=>isRight(el)).length;say(fb,true,`Done! You got ${right} of ${els.length} right.`,'')}
+    if(set.closest('#s1')&&!empty&&!retry)qDone(1,set);checkFinish();return}
+  let all=true;
+  set.querySelectorAll('select[data-ans]').forEach(s=>{const ok=s.value===s.dataset.ans;mark(s,ok);all=all&&ok});
+  set.querySelectorAll('input.nb').forEach(i=>{const ok=near(num(i),+i.dataset.ans,+(i.dataset.tol||0.02));mark(i,ok);all=all&&ok});
+  say(set.querySelector('.fb'),all,'All correct. Nice work!','Orange boxes need another look. Green ones are right.');
+  if(all&&set.closest('#s1')){qDone(1,set);award('c1')}
+});
+const s1sets=new Set();
+function qDone(n,set){s1sets.add(set);if(s1sets.size===2)done(1)}
+
+/* drag (finger, pen, mouse). Tap = drop. */
+function dragify(el,target,onDrop){
+  el.addEventListener('pointerdown',e=>{
+    e.preventDefault();const sx=e.clientX,sy=e.clientY;let moved=false,g=null;
+    const over=ev=>{const r=target().getBoundingClientRect();return ev.clientX>r.left&&ev.clientX<r.right&&ev.clientY>r.top&&ev.clientY<r.bottom};
+    const mv=ev=>{if(!moved&&Math.hypot(ev.clientX-sx,ev.clientY-sy)>6){moved=true;g=el.cloneNode(true);g.removeAttribute('id');g.classList.add('ghost');document.body.append(g)}
+      if(g){g.style.left=ev.clientX+'px';g.style.top=ev.clientY+'px';target().classList.toggle('drop-hot',over(ev))}};
+    const up=ev=>{removeEventListener('pointermove',mv);removeEventListener('pointerup',up);removeEventListener('pointercancel',up);
+      if(g){g.remove();target().classList.remove('drop-hot');if(over(ev))onDrop(ev)}else onDrop(null)};
+    addEventListener('pointermove',mv);addEventListener('pointerup',up);addEventListener('pointercancel',up);
+  });
+}
+const scoopSVG='<svg viewBox="0 0 46 30"><path d="M4 12 h18 a10 9 0 0 0 20 0 z" fill="currentColor" opacity=".25"/><path d="M4 12 h18 a10 9 0 0 0 20 0 h-20" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round"/><path d="M4 12 h-2" stroke="currentColor" stroke-width="4" stroke-linecap="round"/></svg>';
+function meter(have,want,unit){if(!want)return'';const p=Math.min(100,have/want*100),ok=Math.abs(have-want)/want<=0.02;
+  const msg=ok?'You are on target!':have<want?`Add ${(want-have).toFixed(2)} ${unit} more.`:`Too much. Remove ${(have-want).toFixed(2)} ${unit}.`;
+  return `<p class="hint" style="margin:10px 0 0"><b>Target: ${want.toFixed(2)} ${unit}.</b> ${msg}</p><div class="meter ${ok?'ok':''}"><i style="width:${p}%"></i></div>`}
+
+/* balance drawing */
+function balanceSVG(o){
+  const h=o.mass>0?Math.min(120,14*Math.cbrt(o.mass)):0,w=Math.min(250,60+h*1.7);
+  let pile='';
+  if(o.kind==='clip'){pile=o.items.map((it,i)=>it==='bag'?`<g transform="translate(160 150)"><rect width="80" height="62" rx="8" fill="var(--glass)" stroke="var(--soft)" stroke-width="2"/><rect x="8" y="-6" width="64" height="10" rx="3" fill="var(--soft)"/>${Array.from({length:18},(_,k)=>`<path d="M${10+(k*13)%60} ${14+(k*7)%40} h14 a3 3 0 0 1 0 6 h-12" fill="none" stroke="var(--cu)" stroke-width="1.6"/>`).join('')}</g>`:`<path transform="translate(${180+i*10} 200)" d="M0 0 h26 a5 5 0 0 1 0 10 h-22 a4 4 0 0 1 0-8 h18" fill="none" stroke="var(--cu)" stroke-width="3" stroke-linecap="round"/>`).join('')}
+  else if(h>0){let dots='';let s=7;for(let i=0;i<Math.min(140,h*2.5);i++){s=s*16807%2147483647;const a=(s%1000)/1000;s=s*16807%2147483647;const b=(s%1000)/1000;const x=200+(a-.5)*w*.85*(1-b*.6);const y=212-b*h*.9;dots+=`<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="2.2" fill="${o.speck}"/>`}
+    pile=`<path d="M${200-w/2} 212 Q${200-w/4} ${212-h} 200 ${212-h} Q${200+w/4} ${212-h} ${200+w/2} 212 Z" fill="${o.col}" stroke="color-mix(in srgb,${o.col} 70%,#000)" stroke-width="1.5"/>${dots}`}
+  return `<svg viewBox="0 0 400 330" role="img" aria-label="Digital balance reading ${o.mass.toFixed(2)} grams">
+  <rect x="0" y="300" width="400" height="30" fill="var(--bench)"/>
+  <path d="M50 300 L70 236 H330 L350 300 Z" fill="var(--soft)"/>
+  <rect x="70" y="228" width="260" height="10" rx="3" fill="var(--ink)" opacity=".75"/>
+  <ellipse cx="200" cy="216" rx="150" ry="10" fill="#9aa6b2"/><ellipse cx="200" cy="213" rx="150" ry="9" fill="#c8d0d8"/>
+  ${pile}
+  <rect x="135" y="258" width="130" height="34" rx="6" fill="#16241a"/>
+  <text x="250" y="283" text-anchor="end" font-family="Lexend,Verdana" font-size="22" font-weight="700" fill="#7cf0a2">${o.mass.toFixed(2)} g</text>
+  ${o.label?`<text x="200" y="34" text-anchor="middle" font-family="Lexend,Verdana" font-size="20" font-weight="700" fill="var(--ink)">${o.label}</text>`:''}
+  ${o.sub?`<text x="200" y="58" text-anchor="middle" font-size="16" fill="var(--soft)">${o.sub}</text>`:''}
+  </svg>`;
+}
+
+/* ---------- STATION 1 ---------- */
+const CLIP=0.52,BAG=327.6;
+let s1=[];
+const draw1=()=>{const m=s1.reduce((a,b)=>a+(b==='bag'?BAG:CLIP),0);$('pic1').innerHTML=balanceSVG({kind:'clip',items:s1,mass:m,label:s1.length?(s1[0]==='bag'?'The bag of clips':'1 paper clip'):'Empty balance',sub:s1.length?'':'Drag something onto the pan'})};
+dragify($('clipItem'),()=>$('pic1'),()=>{s1=['clip'];draw1()});
+dragify($('bagItem'),()=>$('pic1'),()=>{s1=['bag'];draw1()});
+$('clear1').onclick=()=>{s1=[];draw1()};
+draw1();
+
+/* ---------- STATION 2 ---------- */
+const SUBS=[
+ {id:'C',name:'Carbon',f:'C',M:12.01,col:'#3b3b3b',speck:'#777',p:'atoms'},
+ {id:'Cu',name:'Copper',f:'Cu',M:63.55,col:'#c4692b',speck:'#8d4014',p:'atoms'},
+ {id:'H2O',name:'Water',f:'H₂O',M:18.02,col:'#8fcbee',speck:'#5aa8d6',p:'molecules'},
+ {id:'NaCl',name:'Table salt',f:'NaCl',M:58.44,col:'#f4f4f2',speck:'#c9c9c4',p:'formula units'}];
+const TASKS2=[{s:'C',mol:1},{s:'Cu',mol:1},{s:'H2O',mol:1},{s:'NaCl',mol:.5}];
+let cur=SUBS[0],pan=[],rows=[],t2=new Set(),solved2=new Set();
+const goal2=()=>TASKS2.find(t=>t.s===cur.id).mol;
+const mass2=()=>pan.reduce((a,b)=>a+b,0);
+$('subs').innerHTML=SUBS.map(s=>`<button class="chip" data-id="${s.id}">${s.name} (${s.f})</button>`).join('');
+$('subs').onclick=e=>{const b=e.target.closest('.chip');if(!b)return;cur=SUBS.find(s=>s.id===b.dataset.id);pan=[];['h2mol','h2M','h2g'].forEach(i=>{$(i).value='';$(i).className=''});$('h2fb').textContent='';$('rec2fb').textContent='';draw2()};
+$('scoops2').innerHTML=[10,1,0.1].map(g=>`<div class="scoop" data-g="${g}">${scoopSVG}${g} g</div>`).join('');
+document.querySelectorAll('#scoops2 .scoop').forEach(el=>dragify(el,()=>$('pic2'),()=>{pan.push(+el.dataset.g);draw2()}));
+$('undo2').onclick=()=>{pan.pop();draw2()};
+$('clear2').onclick=()=>{pan=[];draw2()};
+$('h2check').onclick=()=>{const g=goal2(),a=near(num($('h2mol')),g),b=near(num($('h2M')),cur.M,.005),c=near(num($('h2g')),g*cur.M,.01);
+  mark($('h2mol'),a);mark($('h2M'),b);mark($('h2g'),c);
+  const ok=a&&b&&c;if(ok)solved2.add(cur.id);
+  say($('h2fb'),ok,'Correct! Now scoop that many grams.',!b?'Hint: the molar mass is on the balance screen.':!a?`Hint: you need ${g.toFixed(2)} mol.`:'Hint: multiply the two numbers.');draw2()};
+$('rec2').onclick=()=>{const m=mass2();if(m<=0){say($('rec2fb'),false,'','The pan is empty. Add some scoops first.');return}
+  const mol=m/cur.M;rows.push({s:cur,m,mol});const i=TASKS2.findIndex(t=>t.s===cur.id);
+  const ok=Math.abs(mol-TASKS2[i].mol)/TASKS2[i].mol<=0.02;if(ok){t2.add(i);award('t2-'+i)}
+  say($('rec2fb'),ok,'Recorded! Pick the next substance.','Recorded, but not close enough. Add or remove a little, then record again.');draw2()};
+function draw2(){
+  const m=mass2(),mol=m/cur.M,g=goal2();
+  document.querySelectorAll('#subs .chip').forEach(b=>b.setAttribute('aria-pressed',b.dataset.id===cur.id));
+  $('pic2').innerHTML=balanceSVG({mass:m,col:cur.col,speck:cur.speck,label:`${cur.name}, ${cur.f}`,sub:`Molar mass: ${cur.M.toFixed(2)} g/mol`});
+  $('h2q').innerHTML=`How many grams is <b>${g.toFixed(2)} mol</b> of ${cur.name.toLowerCase()}?`;
+  $('target2').innerHTML=solved2.has(cur.id)?meter(m,g*cur.M,'g'):'<p class="hint">Finish the math in Step 2 to see your target.</p>';
+  $('read2').innerHTML=`<div><span>Mass</span><b>${m.toFixed(2)} g</b></div><div><span>Moles</span><b>${mol.toFixed(3)} mol</b></div><div><span>Number of ${cur.p}</span><b>${sci(mol*NA)}</b></div>`;
+  $('tasks2').innerHTML=TASKS2.map((t,i)=>{const s=SUBS.find(x=>x.id===t.s);return `<li class="${t2.has(i)||earned.has('t2-'+i)?'done':''}"><span class="box">${t2.has(i)||earned.has('t2-'+i)?'✓':''}</span><span>${t.mol.toFixed(2)} mol of ${s.name.toLowerCase()} (${s.f})</span></li>`}).join('');
+  if(rows.length)$('data2').innerHTML=rows.map(r=>`<tr><td>${r.s.name} (${r.s.f})</td><td class="n">${r.s.M.toFixed(2)}</td><td class="n">${r.m.toFixed(2)}</td><td class="n">${r.mol.toFixed(3)}</td><td class="n">${sci(r.mol*NA)}</td></tr>`).join('');
+  if(t2.size===TASKS2.length)done(2);
+}
+draw2();
+
+/* ---------- STATION 4: CROWDED OR SPREAD OUT ---------- */
+const SIZES=[{v:.25,name:'Small',ml:'250 mL',sc:.62},{v:.5,name:'Medium',ml:'500 mL',sc:.78},{v:1,name:'Large',ml:'1 L',sc:.95}];
+const F={A:{v:.25,n:0},B:{v:1,n:0}};let act='A';const t3=new Set();
+const conc=f=>f.n*0.1/f.v;
+const tint=c=>`color-mix(in srgb,#1260c4 ${Math.min(100,Math.round(c*75+(c>0?6:0)))}%,#f3f9ff)`;
+const TASKS3=[
+ {txt:'Put <b>2 packets</b> in a <b>small</b> Flask A. Put <b>2 packets</b> in a <b>large</b> Flask B. Which is darker?',ok:()=>F.A.v===.25&&F.A.n===2&&F.B.v===1&&F.B.n===2},
+ {txt:'Keep Flask A small with 2 packets. Make the <b>large</b> Flask B the <b>same color</b>.',ok:()=>F.A.v===.25&&F.A.n===2&&F.B.v===1&&F.B.n>0&&Math.abs(conc(F.B)-conc(F.A))<1e-9},
+ {txt:'Make both flasks the <b>same size</b>. Make Flask B <b>darker</b> than Flask A.',ok:()=>F.A.v===F.B.v&&F.A.n>0&&F.B.n>F.A.n}];
+$('which3').innerHTML=['A','B'].map(k=>`<button class="chip" data-f="${k}">Flask ${k}</button>`).join('');
+$('which3').onclick=e=>{const b=e.target.closest('.chip');if(!b)return;act=b.dataset.f;draw3()};
+$('flasks').innerHTML=SIZES.map(s=>`<button class="chip" data-v="${s.v}">${s.name} (${s.ml})</button>`).join('');
+$('flasks').onclick=e=>{const b=e.target.closest('.chip');if(!b)return;F[act].v=+b.dataset.v;draw3()};
+dragify($('packet'),()=>$('pic3'),ev=>{let k=act;if(ev){const r=$('pic3').getBoundingClientRect();k=ev.clientX<r.left+r.width/2?'A':'B';act=k}if(F[k].n<12)F[k].n++;draw3()});
+$('undo3').onclick=()=>{if(F[act].n>0)F[act].n--;draw3()};
+$('clear3').onclick=()=>{F.A.n=0;F.B.n=0;draw3()};
+function flaskSVG(k,cx){
+  const f=F[k],s=SIZES.find(x=>x.v===f.v),sc=s.sc,bw=180*sc,neck=24*sc,base=330,top=base-300*sc,bulbY=base-bw*.55,lineY=top+36*sc,c=conc(f);
+  const body=`M${cx-neck/2} ${top} V${bulbY-bw*.28} C${cx-neck/2} ${bulbY-bw*.12} ${cx-bw/2} ${bulbY-bw*.2} ${cx-bw/2} ${bulbY+bw*.15} C${cx-bw/2} ${base} ${cx+bw/2} ${base} ${cx+bw/2} ${bulbY+bw*.15} C${cx+bw/2} ${bulbY-bw*.2} ${cx+neck/2} ${bulbY-bw*.12} ${cx+neck/2} ${bulbY-bw*.28} V${top} Z`;
+  let dots='',sd=k==='A'?11:29;const ey=bulbY+bw*.12,rx=bw*.4,ry=bw*.3;
+  for(let i=0;i<f.n*5;){sd=sd*16807%2147483647;const a=(sd%10000)/5000-1;sd=sd*16807%2147483647;const b=(sd%10000)/5000-1;if(a*a+b*b<=1){dots+=`<circle cx="${(cx+a*rx).toFixed(1)}" cy="${(ey+b*ry).toFixed(1)}" r="3.2" fill="#fff" stroke="#0b3d7a" stroke-width="1.2"/>`;i++}}
+  return `<defs><clipPath id="fc${k}"><path d="${body}"/></clipPath></defs>
+   ${k===act?`<rect x="${cx-100}" y="8" width="200" height="${base+52}" rx="14" fill="none" stroke="var(--blue)" stroke-width="3" stroke-dasharray="8 6"/>`:''}
+   <g clip-path="url(#fc${k})"><rect x="${cx-110}" y="${lineY}" width="220" height="400" fill="${tint(c)}"/>${dots}<rect x="${cx-bw/2}" y="${lineY}" width="${bw*.16}" height="400" fill="#fff" opacity=".25"/></g>
+   <path d="${body}" fill="none" stroke="var(--soft)" stroke-width="3"/>
+   <line x1="${cx-neck/2-6}" y1="${lineY}" x2="${cx+neck/2+6}" y2="${lineY}" stroke="var(--ink)" stroke-width="2.5"/>
+   <rect x="${cx-neck/2-3}" y="${top-14}" width="${neck+6}" height="16" rx="3" fill="var(--cu)"/>
+   <text x="${cx}" y="${base+26}" text-anchor="middle" font-family="Lexend,Verdana" font-size="20" font-weight="700" fill="var(--ink)">Flask ${k}</text>
+   <text x="${cx}" y="${base+48}" text-anchor="middle" font-size="16" fill="var(--soft)">${s.name} · ${f.n} packet${f.n===1?'':'s'}</text>`;
+}
+function draw3(){
+  TASKS3.forEach((t,i)=>{if(t.ok()){t3.add(i);award('t3-'+i)}});
+  document.querySelectorAll('#which3 .chip').forEach(b=>b.setAttribute('aria-pressed',b.dataset.f===act));
+  document.querySelectorAll('#flasks .chip').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.v===F[act].v));
+  $('pic3').innerHTML=`<svg viewBox="0 0 440 400" role="img" aria-label="Flask A ${F.A.n} packets, Flask B ${F.B.n} packets"><rect x="0" y="330" width="440" height="70" fill="var(--bench)" opacity=".5"/>${flaskSVG('A',110)}${flaskSVG('B',330)}</svg>`;
+  const a=conc(F.A),b=conc(F.B),m=$('match3');
+  if(!F.A.n&&!F.B.n){m.className='fb';m.textContent=''}
+  else if(Math.abs(a-b)<1e-9){m.className='fb good';m.textContent='The two flasks are the same color!'}
+  else{m.className='fb try';m.textContent=`Flask ${a>b?'A':'B'} is darker.`}
+  $('tasks3').innerHTML=TASKS3.map((t,i)=>`<li class="${t3.has(i)||earned.has('t3-'+i)?'done':''}"><span class="box">${t3.has(i)||earned.has('t3-'+i)?'✓':''}</span><span>${i+1}. ${t.txt}</span></li>`).join('');
+  if(t3.size===TASKS3.length)done(3);
+}
+draw3();
+
+/* ---------- HOW BIG IS A MOLE ---------- */
+const LV=[{w:'12',name:'1 dozen'},{w:'1,000',name:'1 thousand'},{w:'1,000,000',name:'1 million'},{w:'1,000,000,000',name:'1 billion'},{w:'1,000,000,000,000',name:'1 trillion'},{w:'602,200,000,000,000,000,000,000',name:'1 mole'}];
+const OBJ={
+ marble:{name:'marbles',icon:'<svg viewBox="0 0 84 84"><defs><radialGradient id="mg" cx=".35" cy=".3"><stop offset="0" stop-color="#e8f6ff"/><stop offset=".6" stop-color="#4fa3e0"/><stop offset="1" stop-color="#1c5a96"/></radialGradient></defs><circle cx="42" cy="42" r="36" fill="url(#mg)"/><path d="M20 50 C32 30 50 62 64 34" fill="none" stroke="#ffb347" stroke-width="6" stroke-linecap="round" opacity=".85"/><ellipse cx="30" cy="26" rx="9" ry="5" fill="#fff" opacity=".7"/></svg>',
+  says:['Fits in your two hands.','A little less than a gallon jug.','Fills a box 1.5 m (5 ft) on each side.','Fills about 1,300 Olympic swimming pools.','Covers all of Philadelphia about 9 m (30 ft) deep.','Covers the <b>whole Earth</b>, land and ocean, about 4 km (2.5 miles) deep!']},
+ penny:{name:'pennies',icon:'<svg viewBox="0 0 84 84"><ellipse cx="42" cy="50" rx="34" ry="14" fill="#8d4a1c"/><rect x="8" y="36" width="68" height="14" fill="#a65a24"/><ellipse cx="42" cy="36" rx="34" ry="14" fill="#d07a3a"/><ellipse cx="42" cy="36" rx="27" ry="10" fill="none" stroke="#a65a24" stroke-width="2"/><ellipse cx="34" cy="32" rx="8" ry="3" fill="#f2b483" opacity=".7"/></svg>',
+  says:['A stack about 2 cm tall. Shorter than your finger.','A stack 1.5 m tall. About as tall as a student.','A stack 1.5 km (about 1 mile) tall. About 4 Empire State Buildings.','A stack 1,500 km tall. Higher than the space station flies (about 400 km).','A stack that reaches about 4 times as far as the Moon.','A stack almost <b>100,000 light-years</b> tall. About as long as our whole galaxy is wide!'],
+  extra:'Shared evenly, every person on Earth would get about $740 billion in pennies.'},
+ sand:{name:'grains of sand',icon:'<svg viewBox="0 0 84 84">'+[[22,52,9],[40,58,11],[58,50,8],[30,36,8],[50,38,10],[66,64,7],[16,66,6],[42,24,6]].map(([x,y,r],i)=>`<ellipse cx="${x}" cy="${y}" rx="${r}" ry="${r*.8}" transform="rotate(${i*23} ${x} ${y})" fill="${['#e2c48a','#cfa868','#f0dcae'][i%3]}" stroke="#a9874d" stroke-width="1.2"/>`).join('')+'</svg>',
+  says:['A tiny pinch. Hard to see.','A small pinch between two fingers.','Almost half a cup.','About five 5-gallon buckets.','About 40 Olympic swimming pools.','Buries <b>all of Pennsylvania</b> about 500 m (1,700 ft) deep!'],
+  extra:'Scientists estimate all the beaches on Earth hold about 7.5 × 10¹⁸ grains. A mole is about 80,000 times more.'},
+ water:{name:'water molecules',icon:'<svg viewBox="0 0 84 84"><line x1="42" y1="40" x2="18" y2="60" stroke="var(--soft)" stroke-width="5"/><line x1="42" y1="40" x2="66" y2="60" stroke="var(--soft)" stroke-width="5"/><circle cx="18" cy="60" r="12" fill="#f4f6f8" stroke="#8a96a3" stroke-width="2"/><circle cx="66" cy="60" r="12" fill="#f4f6f8" stroke="#8a96a3" stroke-width="2"/><circle cx="42" cy="38" r="20" fill="#e0453a"/><ellipse cx="35" cy="31" rx="6" ry="3.5" fill="#fff" opacity=".5"/></svg>',
+  says:['Far too small to see.','Still far too small to see.','Smaller than one virus.','Smaller than one bacterium.','About one-third the size of one red blood cell.','About 18 mL. That is just over <b>one tablespoon</b>!'],
+  extra:'Water molecules are so tiny that a whole mole fits in a spoon. That is why chemists use moles for atoms and molecules.'}};
+const ORDER=['marble','penny','sand','water'],FACT={marble:'cover the whole Earth',penny:'reach across the galaxy',sand:'bury Pennsylvania',water:'fill a spoon'};
+let obj='marble',lvl=0;const reached={};
+try{Object.assign(reached,JSON.parse(store.get('reached')||'{}'))}catch(e){}
+document.querySelectorAll('[data-p]').forEach(s=>{s.value=store.get('p_'+s.dataset.p)||'';s.onchange=()=>{store.set('p_'+s.dataset.p,s.value);draw4()}});
+$('objs').innerHTML=ORDER.map(k=>`<button class="chip" data-o="${k}">${OBJ[k].name[0].toUpperCase()+OBJ[k].name.slice(1)}</button>`).join('');
+$('objs').onclick=e=>{const b=e.target.closest('.chip');if(!b)return;obj=b.dataset.o;lvl=0;$('lvl').value=0;draw4()};
+$('lvl').oninput=()=>{lvl=+$('lvl').value;if(lvl===5){reached[obj]=1;award('size-'+obj);store.set('reached',JSON.stringify(reached))}draw4()};
+function draw4(){
+  const o=OBJ[obj];
+  document.querySelectorAll('#objs .chip').forEach(b=>b.setAttribute('aria-pressed',b.dataset.o===obj));
+  $('objIcon').innerHTML=o.icon;
+  $('objTitle').textContent=`${LV[lvl].name}${lvl===5?' of':''} ${o.name}`;
+  $('objCount').textContent=LV[lvl].w;
+  $('ladder').innerHTML=LV.map((l,i)=>(i===5?'<li class="jump" style="display:block;border:0">Big jump! 1 mole is about 600 billion times bigger than 1 trillion.</li>':'')+`<li class="${i===lvl?'cur':''} ${i>lvl?'hide':''} ${i===5?'mole':''}"><b class="n">${l.name}</b><span>${i>lvl?'Slide to find out…':o.says[i]}</span></li>`).join('');
+  const p=document.querySelector(`[data-p="${obj}"]`).value;
+  $('reveal').innerHTML=lvl===5?`<div class="reveal">${p?`You predicted: <b>${p}</b>. Real answer: <b>${FACT[obj]}</b>. ${p===FACT[obj]?'Great guess!':'Surprised?'}<br>`:''}${o.extra||''}</div>`:'';
+  $('tasks4').innerHTML=ORDER.map(k=>`<li class="${reached[k]?'done':''}"><span class="box">${reached[k]?'✓':''}</span><span>1 mole of ${OBJ[k].name}</span></li>`).join('');
+  if(ORDER.every(k=>reached[k]))done(4);
+}
+draw4();
+
+/* progress + saved answers */
+function done(n){$('t'+n).textContent='✓';store.set('done'+n,'1')}
+[1,2,3,4].forEach(n=>{if(store.get('done'+n))$('t'+n).textContent='✓'});
+show(store.get('tab')||1);
+updScore();if(store.get('end'))$('resultsBtn').hidden=false;
+}
+</script>
+
+</body></html>
